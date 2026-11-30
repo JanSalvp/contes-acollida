@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ca">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contes</title>
+       
+
+
+    </head>
+    <body>
+        <button id="connecta">Connecta</button>
+        <button id="envia">Envia</button>
+    </body>
+    <script>
+         let writer;
+
+        document.getElementById('connecta').onclick = async () => {
+            const port = await navigator.serial.requestPort();
+            await port.open({ baudRate: 9600 });
+            writer = port.writable.getWriter();
+        };
+
+        document.getElementById('envia').onclick = async () => {
+            await writer.write(new TextEncoder().encode('a'));
+        };
+    </script>
+</html>
